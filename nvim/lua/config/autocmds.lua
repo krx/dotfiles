@@ -36,8 +36,8 @@ vim.api.nvim_create_autocmd("FileType", {
 
 vim.api.nvim_create_autocmd("FileType", {
   callback = function()
-    vim.opt_local.formatoptions:remove('r')
-    vim.opt_local.formatoptions:remove('o')
+    vim.opt_local.formatoptions:remove("r")
+    vim.opt_local.formatoptions:remove("o")
   end,
 })
 
@@ -51,3 +51,16 @@ vim.api.nvim_create_autocmd("FileType", {
 --     end
 --   end,
 -- })
+
+vim.filetype.add({
+  extension = {
+    caddy = "caddy",
+  },
+  filename = {
+    ["Caddyfile"] = "caddy",
+  },
+  pattern = {
+    ["Caddyfile.*"] = "caddy",
+    [".*%.caddyfile"] = "caddy",
+  },
+})
