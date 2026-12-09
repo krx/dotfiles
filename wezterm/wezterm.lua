@@ -44,6 +44,7 @@ config.colors = {
   visual_bell = "#ff2020",
   scrollbar_thumb = "#504945",
 }
+config.window_decorations = "MACOS_USE_BACKGROUND_COLOR_AS_TITLEBAR_COLOR|TITLE|RESIZE" -- https://github.com/wezterm/wezterm/issues/8153
 
 -- and finally, return the configuration to wezterm
 return config

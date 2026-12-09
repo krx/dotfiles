@@ -153,14 +153,25 @@ path=(
 
 if [[ "$OSTYPE" == darwin* ]]; then
   export BROWSER='open'
+  export HOMEBREW_CASK_OPTS="--appdir=$HOME/Applications"
+  export HOMEBREW_NO_ENV_HINTS=1
+
   path=(
-    "/Applications/010 Editor.app/Contents/CmdLine"
+    "/Users/kareem/Applications/010 Editor.app/Contents/CmdLine"
     /opt/homebrew/bin
     /Users/krx/tools/parfait/bin
     /Users/krx/tools/depot_tools
     /Library/TeX/texbin
     $path
   )
+
+  # pnpm
+  export PNPM_HOME="/Users/kareem/Library/pnpm"
+  case ":$PATH:" in
+    *":$PNPM_HOME/bin:"*) ;;
+    *) export PATH="$PNPM_HOME/bin:$PATH" ;;
+  esac
+  # pnpm end
 fi
 
 # Editors
